@@ -1,0 +1,4 @@
+{
+  "id": "github-integration",
+  "requirements": { "paseo": ">=0.17.4" }
+}
