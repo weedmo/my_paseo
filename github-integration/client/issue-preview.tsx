@@ -1,3 +1,4 @@
+import { installWorkspaceLinkClick } from "./workspace-link-click";
 import { pullUrl } from "../shared/pull-request";
 import { PullRequest } from "./pull-request";
 import React, { createContext, useContext, useCallback, useState, useSyncExternalStore } from "react";
@@ -100,5 +101,11 @@ export function createIssuePreview(client: PluginClientContext) {
     }, [workspaceId]);
     return <ReplyLink.Provider value={open}>{children}</ReplyLink.Provider>;
   }
-  return { Links, remove };
+  const stopClicks = installWorkspaceLinkClick((workspaceId, url) => {
+    if (!client.composers({ focused: true }).length) return false;
+    choose(workspaceId, url);
+    client.openPanel("github-issue", { workspaceId, location: "explorer" });
+    return true;
+  });
+  return { Links, remove: () => { stopClicks(); remove(); } };
 }

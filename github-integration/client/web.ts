@@ -62,7 +62,7 @@ interface WebGlobals {
   document?: {
     addEventListener?: (type: string, listener: (event: unknown) => void) => void;
     removeEventListener?: (type: string, listener: (event: unknown) => void) => void;
-    body?: { style?: Record<string, string> };
+    body?: { style?: { userSelect: string; webkitUserSelect?: string; cursor: string } };
   };
   addEventListener?: (type: string, listener: () => void) => void;
   removeEventListener?: (type: string, listener: () => void) => void;

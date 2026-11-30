@@ -14,8 +14,8 @@ export default function contribute(client: PluginClientContext) {
   const reply = z.object({ text: z.string() });
   client.addTimelineTransformer({
     id: "web-links", query: { itemType: "assistant_message" },
-    transform({ item, phase }) {
-      if (phase !== "complete" || !/https?:\/\//i.test(item.text)) return;
+    transform({ item }) {
+      if (!/https?:\/\//i.test(item.text)) return;
       return { items: [{ type: "plugin", kind: "web-links", version: 1, data: { text: item.text } }] };
     },
   });

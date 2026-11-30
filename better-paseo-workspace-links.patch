@@ -1,0 +1,21 @@
+--- a/client/issue-preview.tsx
++++ b/client/issue-preview.tsx
+@@ -62,10 +62,15 @@
+   function Links({ agentId, children }: React.PropsWithChildren<{ agentId: string }>) {
+     const workspaceId = useAgent(agentId, agent => agent.workspaceId);
+     const open = useCallback((href: string) => {
+-      if (!workspaceId || !/^https?:\/\//i.test(href)) return openLink(href);
+-      selected.set(workspaceId, href);
++      if (!/^https?:\/\//i.test(href)) return openLink(href);
++      const location = globalThis.location;
++      const route = [location?.pathname, location?.hash].map(path =>
++        path?.match(/\/h\/[^/]+\/workspace\/([^/?#]+)/)?.[1]).find(Boolean);
++      const target = workspaceId ?? (route ? decodeURIComponent(route) : null);
++      if (!target) return;
++      selected.set(target, href);
+       for (const listener of listeners) listener();
+-      client.openPanel("github-issue", { workspaceId, location: "explorer" });
++      client.openPanel("github-issue", { workspaceId: target, location: "explorer" });
+     }, [workspaceId]);
+     return <ReplyLink.Provider value={open}>{children}</ReplyLink.Provider>;
+   }
